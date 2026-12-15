@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-labelledby="title desc">
+<title id="title">Telegram support architecture</title>
+<desc id="desc">Telegram sends updates to a Python worker. It keeps drafts in memory and calls FastAPI for inference with Ollama or support records in PostgreSQL.</desc>
+<rect width="1120" height="460" rx="22" fill="#0b1626"/>
+<g font-family="Arial, sans-serif" fill="#f3f7ff">
+<text x="42" y="56" fill="#66e2cc" font-size="18" letter-spacing="3">TELEGRAM SUPPORT   /   REQUEST FLOW</text>
+<path d="M246 172H310 M516 172H580 M786 172H850 M413 230V304 M683 230V304" stroke="#92acc9" stroke-width="3"/>
+<path fill="#92acc9" d="M310 172l-12 -8v16z M580 172l-12 -8v16z M850 172l-12 -8v16z M413 304l-8 -12h16z M683 304l-8 -12h16z"/>
+<g text-anchor="middle">
+<rect x="40" y="114" width="206" height="116" rx="15" fill="#14283b" stroke="#66e2cc"/><text x="143" y="168" font-weight="bold" font-size="24">Telegram</text><text x="143" y="201" fill="#66e2cc" font-size="18">Bot API</text>
+<rect x="310" y="114" width="206" height="116" rx="15" fill="#14283b" stroke="#66e2cc"/><text x="413" y="168" font-weight="bold" font-size="24">Worker</text><text x="413" y="201" fill="#66e2cc" font-size="18">Async routing</text>
+<rect x="580" y="114" width="206" height="116" rx="15" fill="#14283b" stroke="#66e2cc"/><text x="683" y="168" font-weight="bold" font-size="24">FastAPI</text><text x="683" y="201" fill="#66e2cc" font-size="18">Access + limits</text>
+<rect x="850" y="114" width="206" height="116" rx="15" fill="#14283b" stroke="#66e2cc"/><text x="953" y="168" font-weight="bold" font-size="24">Ollama</text><text x="953" y="201" fill="#66e2cc" font-size="18">Single turn</text>
+<rect x="310" y="304" width="206" height="116" rx="15" fill="#14283b" stroke="#a6befe"/><text x="413" y="358" font-weight="bold" font-size="24">Session</text><text x="413" y="391" fill="#a6befe" font-size="18">Volatile drafts</text>
+<rect x="580" y="304" width="206" height="116" rx="15" fill="#14283b" stroke="#a6befe"/><text x="683" y="358" font-weight="bold" font-size="24">PostgreSQL</text><text x="683" y="391" fill="#a6befe" font-size="18">Saved requests</text>
+</g></g></svg>

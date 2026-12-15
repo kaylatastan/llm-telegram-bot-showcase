@@ -1,0 +1,46 @@
+{
+  "name": "LLM Telegram Support Bot",
+  "slug": "llm-telegram-bot-showcase",
+  "subtitle": "Async Telegram support with local Ollama inference",
+  "shortDescription": "A Telegram assistant for service discovery, guided support requests and AI questions.",
+  "detailedDescription": "A Python polling worker routes private messages between menus, structured request drafts and single-turn AI chat. FastAPI handles authenticated model requests and support records. Per-chat ordering, bounded concurrency and selective retries control how the system behaves when inference is slow or busy.",
+  "contributions": [
+    "Built asynchronous Telegram handlers for private text, commands and inline buttons.",
+    "Separated temporary request drafts from persisted support records and model inputs.",
+    "Integrated Ollama through a validated HTTP service with deadlines and output limits.",
+    "Designed per-chat scheduling and selective retries for capacity refusals."
+  ],
+  "features": [
+    "Localized service browsing and guided request submission",
+    "Single-turn AI assistance",
+    "Duplicate suppression and sliding-window rate limits",
+    "Ordered delivery of long answers",
+    "Administrative request review"
+  ],
+  "technologies": ["Python", "asyncio", "python-telegram-bot", "FastAPI", "Uvicorn", "HTTPX", "Pydantic", "Ollama", "PostgreSQL", "SQLAlchemy", "Alembic", "Next.js", "TypeScript", "Docker Compose"],
+  "aiArchitecture": {
+    "provider": "Ollama",
+    "context": "A server-controlled system instruction and the current user message. Workflow state remains separate.",
+    "inference": "Asynchronous HTTP request with a deadline, per-process concurrency control and a generation budget.",
+    "output": "Schema and completion checks, recognized reasoning-block filtering and truncation reporting."
+  },
+  "implementationStatus": "Private application reviewed at source level. Public documentation and offline Python example only. Live integrations were not exercised.",
+  "verifiedAchievements": [
+    "Confirmed per-chat locking and concurrent update handling in the private implementation.",
+    "Verified a two-retry ceiling for capacity refusals and no automatic generation retry on timeout.",
+    "Ran three offline example tests covering ignored updates, command routing and mocked model delivery."
+  ],
+  "coverImage": "assets/screenshots/offline-demo.png",
+  "screenshots": [
+    {"path": "assets/screenshots/offline-demo.png", "caption": "Rendered console output from a synthetic conversation with the offline mock."}
+  ],
+  "diagrams": [
+    {"path": "assets/diagrams/architecture.svg", "caption": "Telegram worker, API, inference and support storage boundaries."}
+  ],
+  "demoUrl": null,
+  "githubUrl": "https://github.com/kaylatastan/llm-telegram-bot-showcase",
+  "cvBullets": [
+    "Built an asynchronous Telegram support bot with Python, asyncio, FastAPI and PostgreSQL, combining guided request workflows with per-chat message ordering.",
+    "Integrated Ollama LLM inference using HTTPX and Pydantic, implementing response validation, concurrency limits, sliding-window rate limiting and bounded retries."
+  ]
+}
